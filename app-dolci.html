@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dolci e Tiramisù</title><meta name="description" content="Ricette di tiramisù e dolci da affiancare al gelato in vetrina."><link rel="manifest" href="/app-dolci.webmanifest"><meta name="theme-color" content="#5c3520"><link rel="apple-touch-icon" href="/app-dolci-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dolci e Tiramisù</title><meta name="description" content="Ricette di tiramisù e dolci da affiancare al gelato in vetrina."><link rel="manifest" href="/app-dolci.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/app-dolci-192.png"><meta name="apple-mobile-web-app-title" content="Dolci"><meta name="theme-color" content="#5c3520"><link rel="apple-touch-icon" href="/app-dolci-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>
 :root{--ink:#3b2a20;--soft:#7a6455;--paper:#fffaf3;--brand:#c2563a;--brand-soft:#fbe9e2;--line:#ecdfd2;}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
@@ -130,4 +130,4 @@ table.tbl th{background:var(--brand-soft)}
  btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null})};
  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){txt.innerHTML="Su iPhone: tocca <b>Condividi</b> e poi <b>\u00abAggiungi alla schermata Home\u00bb</b>.";bar.style.display='flex'}
 })();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body></html>

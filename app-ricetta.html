@@ -58,7 +58,7 @@ table.rec tr.tot td{font-weight:800; border-top:2px solid var(--line);}
 .auto{font-style:normal;font-size:.78em;color:var(--ink-soft);font-weight:600;}
 input[disabled]{background:#f1ebe0;color:#7a6f63;}
 </style>
-<link rel="manifest" href="/app-ricetta.webmanifest"><meta name="theme-color" content="#c2563a"><link rel="apple-touch-icon" href="/app-ricetta-180.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<link rel="manifest" href="/app-ricetta.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/app-ricetta-192.png"><meta name="apple-mobile-web-app-title" content="Ricetta"><meta name="theme-color" content="#c2563a"><link rel="apple-touch-icon" href="/app-ricetta-180.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
 <div class="wrap">
   <a class="top-link" href="/ricette-gelato.html">← Torna a Ricette gelato</a>
@@ -398,5 +398,5 @@ campi(); aggiornaNota();
  btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null})};
  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){txt.innerHTML="Su iPhone: tocca <b>Condividi</b> e poi <b>\u00abAggiungi alla schermata Home\u00bb</b>.";bar.style.display='flex'}
 })();
-</script></body>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
 </html>
