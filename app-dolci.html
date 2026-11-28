@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dolci e Tiramisù</title><meta name="description" content="Ricette di tiramisù e dolci da affiancare al gelato in vetrina."><link rel="manifest" href="/app-dolci.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/app-dolci-192.png"><meta name="apple-mobile-web-app-title" content="Dolci"><meta name="theme-color" content="#5c3520"><link rel="apple-touch-icon" href="/app-dolci-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dolci e Tiramisù</title><meta name="description" content="Ricette di tiramisù e dolci da affiancare al gelato in vetrina."><meta name="theme-color" content="#5c3520"><style>
 :root{--ink:#3b2a20;--soft:#7a6455;--paper:#fffaf3;--brand:#c2563a;--brand-soft:#fbe9e2;--line:#ecdfd2;}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
@@ -115,19 +115,4 @@ table.tbl th{background:var(--brand-soft)}
 <div class="note"><p>Altri spaghetti gelato e dessert al cucchiaio, con le ricette in PDF, sul sito: <a href="https://bilanciamentovetrina.com/dolci-gelato.html">bilanciamentovetrina.com</a></p></div>
 </main>
 <footer style="max-width:760px;margin:20px auto;padding:0 16px 90px;color:#7a6455;font-size:.9rem">© 2026 Marco Lestan · <a href="https://gelatoinfo.app">gelatoinfo.app</a></footer>
-<div id="instBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#fff;border:1px solid #ecdfd2;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:12px 14px;font:15px/1.4 system-ui,sans-serif;color:#3b2a20;align-items:center;gap:10px">
-<img src="/app-dolci-192.png" alt="" width="40" height="40" style="border-radius:10px;flex:none"><span id="instTxt" style="flex:1"></span>
-<button id="instBtn" style="display:none;border:0;border-radius:20px;padding:9px 16px;background:#5c3520;color:#fff;font:inherit;font-weight:700;cursor:pointer">📲 Installa l'app</button>
-<button id="instX" aria-label="Chiudi" style="border:0;background:none;font-size:22px;cursor:pointer;color:#7a6455">×</button></div>
-<script>
-(function(){
- var bar=document.getElementById('instBar'),btn=document.getElementById('instBtn'),txt=document.getElementById('instTxt'),dp=null;
- var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- var shut=false;try{shut=localStorage.getItem('inst-x-dolci')==='1'}catch(e){}
- if(standalone||shut)return;
- document.getElementById('instX').onclick=function(){bar.style.display='none';try{localStorage.setItem('inst-x-dolci','1')}catch(e){}};
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;txt.textContent="Dolci e Tiramis\u00f9";btn.style.display='inline-block';bar.style.display='flex'});
- btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){bar.style.display='none';dp=null})};
- if(/iphone|ipad|ipod/i.test(navigator.userAgent)){txt.innerHTML="Su iPhone: tocca <b>Condividi</b> e poi <b>\u00abAggiungi alla schermata Home\u00bb</b>.";bar.style.display='flex'}
-})();
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body></html>
+</body></html>
