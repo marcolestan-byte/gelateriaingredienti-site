@@ -1,2 +1,4 @@
-/*
-  Cross-Origin-Resource-Policy: same-site
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
