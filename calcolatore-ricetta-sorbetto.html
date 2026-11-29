@@ -80,7 +80,7 @@ input[disabled]{background:#f1ebe0;color:#7a6f63;}
   <section class="card" id="ambCard">
     <h2 class="sec-h" style="margin-top:0;">1 · Condizioni ambientali</h2>
     <div class="form-grid">
-      <div class="field"><label>Prodotto</label><select id="aTipo"><option value="crema">Gelato alla crema</option><option value="sorbetto">Sorbetto alla frutta</option></select></div>
+      <div class="field"><label>Prodotto</label><select id="aTipo"><option value="crema">Gelato alla crema</option><option value="crema_sl">Gelato alla crema senza lattosio</option><option value="vegano">Gelato vegano (senza latte)</option><option value="sorbetto">Sorbetto alla frutta</option></select></div>
       <div class="field"><label>Totale ricetta (g)</label><input type="number" step="10" min="100" id="aTot" value="1000"></div>
       <div class="field"><label>Temperatura vetrina (°C)</label><input type="number" step="0.5" id="aTvet" value="-13"></div>
       <div class="field"><label>Temperatura conservatore / cella (°C)</label><input type="number" step="0.5" id="aTcons" value="-18"></div>
@@ -92,10 +92,13 @@ input[disabled]{background:#f1ebe0;color:#7a6f63;}
 
     <h2 class="sec-h">2 · Ingredienti della ricetta</h2>
     <div class="hint">Gli ingredienti sono gli stessi per crema e sorbetto (il latte vale solo per la crema, la frutta solo per il sorbetto). Gli ingredienti segnati «calcolato automaticamente» li determina il calcolatore: saccarosio e destrosio per raggiungere il PAC richiesto, latte (crema) o acqua (sorbetto) per chiudere il totale. Gli altri li scegli tu.</div>
+    <div class="hint" style="margin-top:6px;"><strong>Neutro, base, addensante ed emulsionante sono prodotti diversi.</strong> Il <strong>neutro</strong> è una miscela già pronta di stabilizzanti ed emulsionanti. La <strong>base</strong> è una polvere completa con zuccheri, latte o proteine e grassi: cambia secondo il tipo di gelato (latte, senza lattosio, vegana, frutta). L’<strong>addensante</strong> è solo gomma stabilizzante (carruba, guar…). L’<strong>emulsionante</strong> serve solo ai gelati con grassi. Di norma non si sommano: usa il neutro, oppure addensante + emulsionante, oppure una base completa. I valori della base sono tipici di partenza: sostituiscili con quelli della scheda tecnica del tuo prodotto.</div>
     <div class="form-grid">
-      <div class="field cremaOnly"><label>Latte intero 3,5 % grassi <em class="auto">(calcolato automaticamente)</em></label><input type="text" value="—" disabled></div>
-      <div class="field cremaOnly"><label>Panna fresca 35% (% sul totale)</label><input type="number" step="1" min="0" id="aPanna" value="10"></div>
-      <div class="field cremaOnly"><label>Latte in polvere scremato (g per kg)</label><input type="number" step="1" min="0" id="aSmp" value="45"></div>
+      <div class="field cremaOnly"><label><span id="aLatteLbl">Latte intero 3,5 % grassi</span> <em class="auto">(calcolato automaticamente)</em></label><input type="text" value="—" disabled></div>
+      <div class="field latteOnly"><label>Panna fresca 35% (% sul totale)</label><input type="number" step="1" min="0" id="aPanna" value="10"></div>
+      <div class="field latteOnly"><label>Latte in polvere scremato (g per kg)</label><input type="number" step="1" min="0" id="aSmp" value="45"></div>
+      <div class="field vegOnly"><label>Grasso vegetale: cocco, burro di cacao (g per kg)</label><input type="number" step="1" min="0" id="aGrasso" value="60"></div>
+      <div class="field vegOnly"><label>Proteine vegetali in polvere (g per kg)</label><input type="number" step="1" min="0" id="aProt" value="40"></div>
       <div class="field sorbOnly"><label>Frutta</label><select id="aFrutta"></select></div>
       <div class="field sorbOnly"><label>Frutta (% sul totale)</label><input type="number" step="1" min="0" max="90" id="aFruttaPc" value="30"></div>
       <div class="field sorbOnly altroOnly"><label>PAC della frutta (per 100 g)</label><input type="number" step="0.1" id="aCpac" value="12"></div>
@@ -113,7 +116,14 @@ input[disabled]{background:#f1ebe0;color:#7a6f63;}
       <div class="field pastaAltro"><label>POD della pasta (per 100 g)</label><input type="number" step="0.1" id="aPpod" value="10"></div>
       <div class="field pastaAltro"><label>Acqua nella pasta (%)</label><input type="number" step="1" min="0" max="100" id="aPacq" value="5"></div>
       <div class="field pastaAltro"><label>Grassi nella pasta (%)</label><input type="number" step="1" min="0" max="100" id="aPfat" value="0"></div>
-      <div class="field"><label>Stabilizzante / neutro (g per kg, dose base)</label><input type="number" step="0.5" min="0" id="aStab" value="4"></div>
+      <div class="field"><label id="aBaseLbl">Base latte pronta (g per kg)</label><input type="number" step="5" min="0" id="aBaseG" value="0"></div>
+      <div class="field baseDet"><label>PAC della base (per 100 g)</label><input type="number" step="1" id="aBpac" value="60"></div>
+      <div class="field baseDet"><label>POD della base (per 100 g)</label><input type="number" step="1" id="aBpod" value="55"></div>
+      <div class="field baseDet"><label>Acqua nella base (%)</label><input type="number" step="1" min="0" max="100" id="aBh2o" value="3"></div>
+      <div class="field baseDet"><label>Grassi nella base (%)</label><input type="number" step="1" min="0" max="100" id="aBfat" value="6"></div>
+      <div class="field"><label>Neutro (g per kg, dose base)</label><input type="number" step="0.5" min="0" id="aStab" value="4"></div>
+      <div class="field"><label>Addensante / stabilizzante puro (g per kg)</label><input type="number" step="0.5" min="0" id="aAdd" value="0"></div>
+      <div class="field cremaOnly"><label>Emulsionante (g per kg)</label><input type="number" step="0.5" min="0" id="aEmu" value="0"></div>
     </div>
 
     <h2 class="sec-h">3 · Risultato</h2>
@@ -128,7 +138,7 @@ input[disabled]{background:#f1ebe0;color:#7a6f63;}
 </div>
 
 <script>
-const STR = {"lang": "it", "title": "Ricetta gelato e condizioni ambientali — Confronta Prodotti per Gelateria", "desc": "Calcolatore gratuito: ricetta del gelato o del sorbetto in grammi, tarata su temperatura vetrina, temperatura del conservatore, temperatura e umidità del locale.", "back": "← Torna al confronto prodotti", "hub": "← Torna a Ricette gelato", "hubhref": "/ricette-gelato.html", "h1": "🌡️ Ricetta gelato e condizioni ambientali", "intro": "Inserisci le condizioni del tuo locale: il calcolatore bilancia gli zuccheri (PAC/POD) in modo che il gelato resti della consistenza giusta alla temperatura della vetrina, controlla come si comporta nel conservatore e ti avvisa se l’umidità crea problemi. Tutti i valori sono <strong>punti di partenza da tarare con le tue prove</strong>: verifica sempre con un termometro e un rifrattometro.", "sec_cond": "1 · Condizioni ambientali", "sec_rec": "2 · Ingredienti della ricetta", "sec_res": "3 · Risultato", "f_auto": "calcolato automaticamente", "hint_ing": "Gli ingredienti sono gli stessi per crema e sorbetto (il latte vale solo per la crema, la frutta solo per il sorbetto). Gli ingredienti segnati «calcolato automaticamente» li determina il calcolatore: saccarosio e destrosio per raggiungere il PAC richiesto, latte (crema) o acqua (sorbetto) per chiudere il totale. Gli altri li scegli tu.", "f_glu": "Glucosio sciroppo DE 38–40 (g per kg)", "f_inu": "Inulina (g per kg)", "f_acqua_c": "Acqua aggiunta (g per kg)", "f_pasta": "Pasta aromatizzante", "f_pastag": "Pasta (g per kg)", "f_ppac": "PAC della pasta (per 100 g)", "f_ppod": "POD della pasta (per 100 g)", "f_pacq": "Acqua nella pasta (%)", "f_pfat": "Grassi nella pasta (%)", "f_tipo": "Prodotto", "o_crema": "Gelato alla crema", "o_sorb": "Sorbetto alla frutta", "f_tot": "Totale ricetta (g)", "f_tvet": "Temperatura vetrina (°C)", "f_tcons": "Temperatura conservatore / cella (°C)", "f_tloc": "Temperatura del locale (°C)", "f_umid": "Umidità relativa del locale (%)", "btn_meteo": "📍 Rileva meteo della mia posizione", "meteo_wait": "Rilevo la posizione…", "meteo_ok": "Meteo esterno rilevato: {t} °C, umidità {u} %. Sono valori esterni: correggili con quelli del tuo locale.", "meteo_no": "Il browser non supporta la geolocalizzazione.", "meteo_err": "Meteo non disponibile in questo momento.", "meteo_deny": "Permesso di posizione negato.", "f_panna": "Panna fresca 35% (% sul totale)", "f_smp": "Latte in polvere scremato (g per kg)", "f_stab": "Stabilizzante / neutro (g per kg, dose base)", "f_dex": "Destrosio: quota sul totale saccarosio + destrosio (%)", "f_frutta": "Frutta", "f_fruttapc": "Frutta (% sul totale)", "f_cpac": "PAC della frutta (per 100 g)", "f_cpod": "POD della frutta (per 100 g)", "f_cacq": "Acqua nella frutta (%)", "hint_cond": "Valori tipici: vetrina da −12 a −14 °C, conservatore da −18 a −20 °C. Il locale caldo e umido scalda la superficie del gelato e favorisce condensa e cristalli.", "th_ing": "Ingrediente", "th_g": "Grammi", "th_pc": "%", "i_latte": "Latte intero 3,5 % grassi", "i_panna": "Panna fresca 35%", "i_smp": "Latte scremato in polvere", "i_sacc": "Saccarosio", "i_dex": "Destrosio", "i_glu": "Glucosio (sciroppo DE 38–40)", "i_inu": "Inulina", "i_pasta": "Pasta", "i_stab": "Stabilizzante / neutro", "i_frutta": "Frutta", "i_acqua": "Acqua", "i_tot": "Totale", "r_pac": "PAC ottenuto", "r_pod": "POD ottenuto", "r_sec": "Estratto secco (%)", "r_fat": "Grassi (%)", "r_tf": "Punto di congelamento stimato", "r_ice_v": "Acqua congelata in vetrina", "r_ice_e": "Acqua congelata (superficie, con locale caldo)", "r_ice_c": "Acqua congelata in conservatore", "r_tvet_eff": "Temperatura efficace in vetrina", "r_dew": "Punto di rugiada del locale", "r_stab": "Dose stabilizzante usata", "tgt": "target", "tgt_pac": "PAC richiesto da vetrina e acqua della ricetta", "rng_pod": "intervallo consigliato", "rng_solids": "intervallo indicativo", "ok_pod": "✅ POD dentro l’intervallo consigliato", "out_pod": "⚠️ POD fuori intervallo consigliato: prova a cambiare la quota di destrosio, il glucosio o la dose di panna/frutta/pasta.", "ok_solids": "✅ Estratto secco dentro l’intervallo indicativo", "out_solids": "⚠️ Estratto secco fuori dall’intervallo indicativo (vedi consigli sotto).", "solids_low": "Estratto secco basso: il gelato sarà acquoso e con cristalli. Aumenta latte in polvere o stabilizzante (crema) o frutta (sorbetto).", "solids_high": "Estratto secco alto: il gelato sarà pesante e poco fresco. Riduci latte in polvere o panna.", "infeasible": "⚠️ Ricetta non realizzabile con questi valori: la somma degli ingredienti supera il totale. Riduci panna, latte in polvere, frutta, glucosio, inulina, pasta o stabilizzante.", "adv_title": "Consigli sulle condizioni ambientali", "a_vet_warm": "La vetrina è più calda di −11 °C: il gelato risulterà morbido e meno stabile. Se puoi, abbassa la temperatura di esercizio.", "a_vet_cold": "La vetrina è più fredda di −16 °C: il gelato si serve duro; la ricetta è stata ammorbidita (PAC più alto) ma valuta di alzare un po’ la temperatura.", "a_vet_ok": "Temperatura vetrina nell’intervallo tipico (−11 / −16 °C).", "a_cons_warm": "Il conservatore è più caldo della vetrina: il gelato si ammorbidisce prima del servizio e i cristalli crescono (ricristallizzazione). Porta il conservatore almeno alla temperatura della vetrina.", "a_cons_mid": "Conservatore sopra −15 °C: attenzione alla ricristallizzazione sulla lunga conservazione; consuma i prodotti in pochi giorni.", "a_cons_hard": "Al conservatore il gelato è molto duro ({f} % di acqua congelata): lascialo ammorbidire (temperare) alla temperatura di servizio prima di prelevarlo.", "a_cons_ok": "Conservatore adeguato: il gelato si lascia temperare facilmente verso la vetrina.", "a_room_hot": "Locale caldo ({t} °C): la superficie nella vetrina si scalda di circa {d} °C e il gelato si ammorbidisce; per questo la ricetta è stata resa un po’ più dura (PAC più basso).", "a_rh_low": "Umidità bassa o media: nessun problema particolare.", "a_rh_mid": "Umidità medio-alta ({u} %): controlla la condensa sul vetro e tieni chiusi i contenitori.", "a_rh_high": "Umidità alta ({u} %): rischio di condensa sulle superfici fredde e di cristalli di ghiaccio in superficie. Lo stabilizzante è stato aumentato del 20 % e conviene preferire saccarosio al destrosio (più igroscopico).", "a_dew": "Punto di rugiada {d} °C: sulle superfici più fredde di questa temperatura (vetro, bordi, pareti) si forma condensa.", "a_both": "Locale caldo e umido: copri sempre i contenitori, riduci le aperture e fai ruotare il gelato in vetrina più spesso.", "disclaimer_calc": "Metodo: il PAC richiesto è calcolato in modo che a temperatura di vetrina circa l’82 % dell’acqua sia congelata (stima da abbassamento crioscopico). I coefficienti di correzione per locale caldo e umidità sono valori di partenza da tarare con le tue prove dirette.", "copy_btn": "Copia la ricetta", "copied": "Ricetta copiata.", "footer1": "Confronta Prodotti per Gelateria — piattaforma indipendente, senza sponsorizzazioni.", "footer_home": "Torna alla home", "discl": "Il portale riunisce in un’unica ricerca ciò di cui la gelateria ha bisogno, con link diretti alle aziende produttrici. Avviso: i dati contenuti in questo portale sono riportati solo a scopo di conoscenza. Il confronto è puramente teorico e si basa sui dati rilasciati dalle aziende o disponibili sul web. Non sono indicati costi né altri parametri economici.", "btn_calc": "Calcola la ricetta", "free_first": "Prova gratuita: 2 ricette complete, senza registrazione e senza pagamento.", "free_used": "Le 2 ricette gratuite sono state usate.", "unlocked_note": "Accesso illimitato sbloccato ✓", "pw_title": "Le 2 ricette gratuite sono terminate", "pw_text": "Ti è stato utile? Per continuare a usare il calcolatore senza limiti basta un pagamento unico: dopo il pagamento ti invio un codice di sblocco all’indirizzo email con cui hai pagato, di norma entro 24 ore. Si paga una volta sola e il codice non ha scadenza.", "pw_btn": "Paga {p} con PayPal", "pw_have": "Hai già un codice?", "pw_ph": "Inserisci il codice", "pw_unlock": "Sblocca", "pw_ok": "Codice valido: accesso sbloccato. Grazie!", "pw_bad": "Codice non valido. Controlla di averlo scritto bene.", "pw_note": "Il codice è personale: ti chiediamo di non condividerlo.", "copyr": "© 2026 Marco Lestan, tutti i diritti riservati", "terms": "Condizioni d'uso", "termshref": "/condizioni-d-uso.html", "unit_c": "°C", "trial_left": "Ricette gratuite rimaste: {d} di 2.", "pw_offer": "🎁 Offerta di lancio: {p} invece di 15 € (fino al 31/01/2027).", "pw_consent": "Acconsento espressamente che l’accesso venga sbloccato prima della scadenza del termine di recesso. So che con questo consenso perdo il mio diritto di recesso non appena l’accesso viene sbloccato.", "pw_consent_need": "Per procedere conferma prima la casella qui sopra."};
+const STR = {"lang": "it", "title": "Ricetta gelato e condizioni ambientali — Confronta Prodotti per Gelateria", "desc": "Calcolatore gratuito: ricetta del gelato o del sorbetto in grammi, tarata su temperatura vetrina, temperatura del conservatore, temperatura e umidità del locale.", "back": "← Torna al confronto prodotti", "hub": "← Torna a Ricette gelato", "hubhref": "/ricette-gelato.html", "h1": "🌡️ Ricetta gelato e condizioni ambientali", "intro": "Inserisci le condizioni del tuo locale: il calcolatore bilancia gli zuccheri (PAC/POD) in modo che il gelato resti della consistenza giusta alla temperatura della vetrina, controlla come si comporta nel conservatore e ti avvisa se l’umidità crea problemi. Tutti i valori sono <strong>punti di partenza da tarare con le tue prove</strong>: verifica sempre con un termometro e un rifrattometro.", "sec_cond": "1 · Condizioni ambientali", "sec_rec": "2 · Ingredienti della ricetta", "sec_res": "3 · Risultato", "f_auto": "calcolato automaticamente", "hint_ing": "Gli ingredienti sono gli stessi per crema e sorbetto (il latte vale solo per la crema, la frutta solo per il sorbetto). Gli ingredienti segnati «calcolato automaticamente» li determina il calcolatore: saccarosio e destrosio per raggiungere il PAC richiesto, latte (crema) o acqua (sorbetto) per chiudere il totale. Gli altri li scegli tu.", "f_glu": "Glucosio sciroppo DE 38–40 (g per kg)", "f_inu": "Inulina (g per kg)", "f_acqua_c": "Acqua aggiunta (g per kg)", "f_pasta": "Pasta aromatizzante", "f_pastag": "Pasta (g per kg)", "f_ppac": "PAC della pasta (per 100 g)", "f_ppod": "POD della pasta (per 100 g)", "f_pacq": "Acqua nella pasta (%)", "f_pfat": "Grassi nella pasta (%)", "f_tipo": "Prodotto", "o_crema": "Gelato alla crema", "o_sorb": "Sorbetto alla frutta", "f_tot": "Totale ricetta (g)", "f_tvet": "Temperatura vetrina (°C)", "f_tcons": "Temperatura conservatore / cella (°C)", "f_tloc": "Temperatura del locale (°C)", "f_umid": "Umidità relativa del locale (%)", "btn_meteo": "📍 Rileva meteo della mia posizione", "meteo_wait": "Rilevo la posizione…", "meteo_ok": "Meteo esterno rilevato: {t} °C, umidità {u} %. Sono valori esterni: correggili con quelli del tuo locale.", "meteo_no": "Il browser non supporta la geolocalizzazione.", "meteo_err": "Meteo non disponibile in questo momento.", "meteo_deny": "Permesso di posizione negato.", "f_panna": "Panna fresca 35% (% sul totale)", "f_smp": "Latte in polvere scremato (g per kg)", "f_stab": "Stabilizzante / neutro (g per kg, dose base)", "f_dex": "Destrosio: quota sul totale saccarosio + destrosio (%)", "f_frutta": "Frutta", "f_fruttapc": "Frutta (% sul totale)", "f_cpac": "PAC della frutta (per 100 g)", "f_cpod": "POD della frutta (per 100 g)", "f_cacq": "Acqua nella frutta (%)", "hint_cond": "Valori tipici: vetrina da −12 a −14 °C, conservatore da −18 a −20 °C. Il locale caldo e umido scalda la superficie del gelato e favorisce condensa e cristalli.", "th_ing": "Ingrediente", "th_g": "Grammi", "th_pc": "%", "i_latte": "Latte intero 3,5 % grassi", "i_panna": "Panna fresca 35%", "i_smp": "Latte scremato in polvere", "i_sacc": "Saccarosio", "i_dex": "Destrosio", "i_glu": "Glucosio (sciroppo DE 38–40)", "i_inu": "Inulina", "i_pasta": "Pasta", "i_stab": "Stabilizzante / neutro", "i_frutta": "Frutta", "i_acqua": "Acqua", "i_tot": "Totale", "r_pac": "PAC ottenuto", "r_pod": "POD ottenuto", "r_sec": "Estratto secco (%)", "r_fat": "Grassi (%)", "r_tf": "Punto di congelamento stimato", "r_ice_v": "Acqua congelata in vetrina", "r_ice_e": "Acqua congelata (superficie, con locale caldo)", "r_ice_c": "Acqua congelata in conservatore", "r_tvet_eff": "Temperatura efficace in vetrina", "r_dew": "Punto di rugiada del locale", "r_stab": "Neutro + addensante usati", "tgt": "target", "tgt_pac": "PAC richiesto da vetrina e acqua della ricetta", "rng_pod": "intervallo consigliato", "rng_solids": "intervallo indicativo", "ok_pod": "✅ POD dentro l’intervallo consigliato", "out_pod": "⚠️ POD fuori intervallo consigliato: prova a cambiare la quota di destrosio, il glucosio o la dose di panna/frutta/pasta.", "ok_solids": "✅ Estratto secco dentro l’intervallo indicativo", "out_solids": "⚠️ Estratto secco fuori dall’intervallo indicativo (vedi consigli sotto).", "solids_low": "Estratto secco basso: il gelato sarà acquoso e con cristalli. Aumenta latte in polvere o stabilizzante (crema) o frutta (sorbetto).", "solids_high": "Estratto secco alto: il gelato sarà pesante e poco fresco. Riduci latte in polvere o panna.", "infeasible": "⚠️ Ricetta non realizzabile con questi valori: la somma degli ingredienti supera il totale. Riduci panna, latte in polvere, frutta, glucosio, inulina, pasta o stabilizzante.", "adv_title": "Consigli sulle condizioni ambientali", "a_vet_warm": "La vetrina è più calda di −11 °C: il gelato risulterà morbido e meno stabile. Se puoi, abbassa la temperatura di esercizio.", "a_vet_cold": "La vetrina è più fredda di −16 °C: il gelato si serve duro; la ricetta è stata ammorbidita (PAC più alto) ma valuta di alzare un po’ la temperatura.", "a_vet_ok": "Temperatura vetrina nell’intervallo tipico (−11 / −16 °C).", "a_cons_warm": "Il conservatore è più caldo della vetrina: il gelato si ammorbidisce prima del servizio e i cristalli crescono (ricristallizzazione). Porta il conservatore almeno alla temperatura della vetrina.", "a_cons_mid": "Conservatore sopra −15 °C: attenzione alla ricristallizzazione sulla lunga conservazione; consuma i prodotti in pochi giorni.", "a_cons_hard": "Al conservatore il gelato è molto duro ({f} % di acqua congelata): lascialo ammorbidire (temperare) alla temperatura di servizio prima di prelevarlo.", "a_cons_ok": "Conservatore adeguato: il gelato si lascia temperare facilmente verso la vetrina.", "a_room_hot": "Locale caldo ({t} °C): la superficie nella vetrina si scalda di circa {d} °C e il gelato si ammorbidisce; per questo la ricetta è stata resa un po’ più dura (PAC più basso).", "a_rh_low": "Umidità bassa o media: nessun problema particolare.", "a_rh_mid": "Umidità medio-alta ({u} %): controlla la condensa sul vetro e tieni chiusi i contenitori.", "a_rh_high": "Umidità alta ({u} %): rischio di condensa sulle superfici fredde e di cristalli di ghiaccio in superficie. Lo stabilizzante è stato aumentato del 20 % e conviene preferire saccarosio al destrosio (più igroscopico).", "a_dew": "Punto di rugiada {d} °C: sulle superfici più fredde di questa temperatura (vetro, bordi, pareti) si forma condensa.", "a_both": "Locale caldo e umido: copri sempre i contenitori, riduci le aperture e fai ruotare il gelato in vetrina più spesso.", "disclaimer_calc": "Metodo: il PAC richiesto è calcolato in modo che a temperatura di vetrina circa l’82 % dell’acqua sia congelata (stima da abbassamento crioscopico). I coefficienti di correzione per locale caldo e umidità sono valori di partenza da tarare con le tue prove dirette.", "copy_btn": "Copia la ricetta", "copied": "Ricetta copiata.", "footer1": "Confronta Prodotti per Gelateria — piattaforma indipendente, senza sponsorizzazioni.", "footer_home": "Torna alla home", "discl": "Il portale riunisce in un’unica ricerca ciò di cui la gelateria ha bisogno, con link diretti alle aziende produttrici. Avviso: i dati contenuti in questo portale sono riportati solo a scopo di conoscenza. Il confronto è puramente teorico e si basa sui dati rilasciati dalle aziende o disponibili sul web. Non sono indicati costi né altri parametri economici.", "btn_calc": "Calcola la ricetta", "free_first": "Prova gratuita: 2 ricette complete, senza registrazione e senza pagamento.", "free_used": "Le 2 ricette gratuite sono state usate.", "unlocked_note": "Accesso illimitato sbloccato ✓", "pw_title": "Le 2 ricette gratuite sono terminate", "pw_text": "Ti è stato utile? Per continuare a usare il calcolatore senza limiti basta un pagamento unico: dopo il pagamento ti invio un codice di sblocco all’indirizzo email con cui hai pagato, di norma entro 24 ore. Si paga una volta sola e il codice non ha scadenza.", "pw_btn": "Paga {p} con PayPal", "pw_have": "Hai già un codice?", "pw_ph": "Inserisci il codice", "pw_unlock": "Sblocca", "pw_ok": "Codice valido: accesso sbloccato. Grazie!", "pw_bad": "Codice non valido. Controlla di averlo scritto bene.", "pw_note": "Il codice è personale: ti chiediamo di non condividerlo.", "copyr": "© 2026 Marco Lestan, tutti i diritti riservati", "terms": "Condizioni d'uso", "termshref": "/condizioni-d-uso.html", "unit_c": "°C", "trial_left": "Ricette gratuite rimaste: {d} di 2.", "pw_offer": "🎁 Offerta di lancio: {p} invece di 15 € (fino al 31/01/2027).", "pw_consent": "Acconsento espressamente che l’accesso venga sbloccato prima della scadenza del termine di recesso. So che con questo consenso perdo il mio diritto di recesso non appena l’accesso viene sbloccato.", "pw_consent_need": "Per procedere conferma prima la casella qui sopra.", "o_crema_sl": "Gelato alla crema senza lattosio", "o_vegano": "Gelato vegano (senza latte)", "f_latte_crema": "Latte intero 3,5 % grassi", "f_latte_crema_sl": "Latte delattosato 3,5 % grassi", "f_latte_vegano": "Bevanda vegetale (soia non zuccherata)", "f_base_crema": "Base latte pronta (g per kg)", "f_base_crema_sl": "Base senza lattosio pronta (g per kg)", "f_base_vegano": "Base vegana pronta (g per kg)", "f_base_sorbetto": "Base frutta pronta (g per kg)", "i_latte_sl": "Latte delattosato 3,5 % grassi", "i_panna_sl": "Panna delattosata 35%", "i_smp_sl": "Latte scremato in polvere delattosato", "i_bev": "Bevanda vegetale (soia non zuccherata)", "i_grasso": "Grasso vegetale", "i_prot": "Proteine vegetali in polvere", "i_neutro": "Neutro", "i_add": "Addensante", "i_emu": "Emulsionante", "i_base_crema": "Base latte", "i_base_crema_sl": "Base senza lattosio", "i_base_vegano": "Base vegana", "i_base_sorbetto": "Base frutta", "a_neutro_dup": "Il neutro contiene già stabilizzanti ed emulsionanti: aggiungere anche addensante o emulsionante raddoppia la dose. Usali insieme solo se sai perché.", "a_base_stab": "Le basi complete contengono già stabilizzanti (e spesso emulsionanti): con la base di solito si riduce o si toglie neutro, addensante ed emulsionante. Controlla la scheda tecnica.", "a_stab_high": "Dose totale di stabilizzanti ed emulsionanti oltre 10 g/kg: il gelato rischia di risultare gommoso e poco fondente.", "a_sl_info": "Senza lattosio: il lattosio, spezzato in glucosio e galattosio, abbassa il punto di congelamento e addolcisce la miscela (valori stimati). Il calcolatore riduce di conseguenza gli zuccheri aggiunti. Usa latte e panna delattosati.", "a_veg_info": "Vegano: senza latte, panna e latte in polvere. La struttura viene da grasso vegetale e proteine vegetali; controlla sempre la scheda tecnica della tua base vegana."};
 const FRUTTA_DB = [{"nome": "Fragola", "pac": 10.1, "pod": 6.4, "h2o": 0.91}, {"nome": "Lampone", "pac": 12.4, "pod": 7.8, "h2o": 0.86}, {"nome": "Mirtillo", "pac": 9.7, "pod": 6.1, "h2o": 0.84}, {"nome": "Limone", "pac": 4.4, "pod": 2.8, "h2o": 0.9}, {"nome": "Arancia", "pac": 14.8, "pod": 9.4, "h2o": 0.87}, {"nome": "Mandarino", "pac": 33.4, "pod": 21.1, "h2o": 0.88}, {"nome": "Mela", "pac": 19.0, "pod": 12.0, "h2o": 0.86}, {"nome": "Pera", "pac": 16.7, "pod": 10.6, "h2o": 0.84}, {"nome": "Pesca", "pac": 11.0, "pod": 7.0, "h2o": 0.89}, {"nome": "Albicocca", "pac": 12.9, "pod": 8.2, "h2o": 0.86}, {"nome": "Banana", "pac": 24.3, "pod": 15.4, "h2o": 0.75}, {"nome": "Mango", "pac": 23.9, "pod": 15.1, "h2o": 0.83}, {"nome": "Ananas", "pac": 19.0, "pod": 12.0, "h2o": 0.86}, {"nome": "Uva", "pac": 29.6, "pod": 18.7, "h2o": 0.81}, {"nome": "Melone", "pac": 14.1, "pod": 8.9, "h2o": 0.9}, {"nome": "Anguria / Cocomero", "pac": 7.0, "pod": 4.4, "h2o": 0.92}, {"nome": "Cocco fresco", "pac": 17.9, "pod": 11.3, "h2o": 0.47}, {"nome": "Succo di mela 100%", "pac": 19.0, "pod": 12.0, "h2o": 0.88}, {"nome": "Succo d'arancia 100%", "pac": 14.8, "pod": 9.4, "h2o": 0.88}, {"nome": "Succo d'uva rossa 100%", "pac": 29.6, "pod": 18.7, "h2o": 0.84}, {"nome": "Energy drink tipo Red Bull (con zucchero, sgasato)", "pac": 15.0, "pod": 9.7, "h2o": 0.89}, {"nome": "Cola classica (con zucchero, sgasata)", "pac": 10.6, "pod": 10.6, "h2o": 0.89}, {"nome": "Prosecco (11 % vol)", "pac": 65.0, "pod": 1.5, "h2o": 0.89}, {"nome": "Radler: birra + limonata (2,5 % vol)", "pac": 21.0, "pod": 6.5, "h2o": 0.92}, {"nome": "Birra al pompelmo (2,5 % vol)", "pac": 22.0, "pod": 7.0, "h2o": 0.92}, {"nome": "Succo di frutta 100% (media generica)", "pac": 27.6, "pod": 17.4, "h2o": 0.88}, {"nome": "Altro frutto (inserisci tu i valori)", "pac": 0, "pod": 0, "h2o": 0.85}];
 const PASTE_DB = [{"nome": "Nessuna pasta", "pac": 0, "pod": 0, "h2o": 0, "fat": 0, "dose": 0}, {"nome": "Pistacchio (pasta pura)", "pac": 4, "pod": 3, "h2o": 0.02, "fat": 0.54, "dose": 100}, {"nome": "Nocciola (pasta pura)", "pac": 4, "pod": 3, "h2o": 0.02, "fat": 0.62, "dose": 100}, {"nome": "Cioccolato fondente / massa di cacao", "pac": 2, "pod": 1, "h2o": 0.02, "fat": 0.52, "dose": 100}, {"nome": "Pasta aromatica zuccherata (caffè, vaniglia, ecc.)", "pac": 60, "pod": 60, "h2o": 0.15, "fat": 0, "dose": 40}, {"nome": "Pasta di frutta zuccherata (~50 % zucchero)", "pac": 55, "pod": 52, "h2o": 0.25, "fat": 0, "dose": 80}, {"nome": "Altra pasta (inserisci tu i valori)", "pac": 0, "pod": 0, "h2o": 0.05, "fat": 0, "dose": 50}];
 function t(k){ return STR[k] !== undefined ? STR[k] : k; }
@@ -144,7 +154,30 @@ const C = {
   stab: {pac:0,   pod:0,   h2o:0,    ss:1,    fat:0},
   glu:  {pac:61,  pod:40,  h2o:.20,  ss:.80,  fat:0},   // sciroppo di glucosio DE 38-40, ~80 % secco
   inu:  {pac:12,  pod:10,  h2o:.05,  ss:.95,  fat:0},   // inulina in polvere
+  // senza lattosio: lattosio idrolizzato (~95 %) in glucosio + galattosio -> PAC ~2x, POD piu alto (stime)
+  latteSL:{pac:9.2, pod:2.4, h2o:.875, ss:.125, fat:.035},
+  pannaSL:{pac:5.7, pod:1.5, h2o:.58,  ss:.42,  fat:.35},
+  smpSL:  {pac:99,  pod:24,  h2o:.035, ss:.965, fat:.008},
+  // vegano: bevanda di soia non zuccherata, grasso vegetale puro, proteine vegetali in polvere (valori tipici)
+  bev:   {pac:1.5, pod:1.0, h2o:.905, ss:.095, fat:.02},
+  grasso:{pac:0,   pod:0,   h2o:0,    ss:1,    fat:1},
+  prot:  {pac:0,   pod:0,   h2o:.05,  ss:.95,  fat:.02},
+  // stabilizzanti: solo estratto secco (nessun PAC/POD)
+  add:  {pac:0,   pod:0,   h2o:0,    ss:1,    fat:0},
+  emu:  {pac:0,   pod:0,   h2o:0,    ss:1,    fat:0},
 };
+// valori tipici di partenza delle basi pronte (da sostituire con la scheda tecnica)
+const BASE_DEF = {crema:{pac:60,pod:55,h2o:3,fat:6}, crema_sl:{pac:60,pod:55,h2o:3,fat:6}, vegano:{pac:55,pod:50,h2o:3,fat:8}, sorbetto:{pac:80,pod:75,h2o:3,fat:0}};
+function baseDefaults(tipo){ const b = BASE_DEF[tipo] || BASE_DEF.crema; document.getElementById('aBpac').value = b.pac; document.getElementById('aBpod').value = b.pod; document.getElementById('aBh2o').value = b.h2o; document.getElementById('aBfat').value = b.fat; }
+function famVis(tipo){
+  const lat = (tipo === 'crema' || tipo === 'crema_sl');
+  document.querySelectorAll('.latteOnly').forEach(e=>e.classList.toggle('chk-hide', !lat));
+  document.querySelectorAll('.vegOnly').forEach(e=>e.classList.toggle('chk-hide', tipo !== 'vegano'));
+  const bg = parseFloat(document.getElementById('aBaseG').value);
+  document.querySelectorAll('.baseDet').forEach(e=>e.classList.toggle('chk-hide', !(bg > 0)));
+  const ll = document.getElementById('aLatteLbl'); if(ll && STR['f_latte_'+tipo]) ll.textContent = STR['f_latte_'+tipo];
+  const bl = document.getElementById('aBaseLbl'); if(bl && STR['f_base_'+tipo]) bl.textContent = STR['f_base_'+tipo];
+}
 const KF = 0.82;          // frazione di acqua congelata a temperatura di vetrina (sorbetto: 0.815)
 const KCRIO = 1.86;       // costante crioscopica dell'acqua (°C·kg/mol)
 const MW_SUC = 342;       // massa molare saccarosio
@@ -172,8 +205,8 @@ function popolaPaste(){
 
 function campi(){
   const tipo = document.getElementById('aTipo').value;
-  const isCrema = tipo === 'crema';
-  document.querySelectorAll('.cremaOnly').forEach(e=>e.classList.toggle('chk-hide', !isCrema));
+  const isCrema = tipo !== 'sorbetto';
+  document.querySelectorAll('.cremaOnly').forEach(e=>e.classList.toggle('chk-hide', !isCrema)); famVis(tipo);
   document.querySelectorAll('.sorbOnly').forEach(e=>e.classList.toggle('chk-hide', isCrema));
   const fIdx = parseInt(document.getElementById('aFrutta').value,10) || 0;
   const isAltro = !isCrema && fIdx === FRUTTA_DB.length-1;
@@ -184,8 +217,8 @@ function campi(){
 
 function calcolaRicetta(){
   const tipo = document.getElementById('aTipo').value;
-  const isCrema = tipo === 'crema';
-  document.querySelectorAll('.cremaOnly').forEach(e=>e.classList.toggle('chk-hide', !isCrema));
+  const isCrema = tipo !== 'sorbetto';
+  document.querySelectorAll('.cremaOnly').forEach(e=>e.classList.toggle('chk-hide', !isCrema)); famVis(tipo);
   document.querySelectorAll('.sorbOnly').forEach(e=>e.classList.toggle('chk-hide', isCrema));
   const fIdx = parseInt(document.getElementById('aFrutta').value,10) || 0;
   const isAltro = !isCrema && fIdx === FRUTTA_DB.length-1;
@@ -194,10 +227,20 @@ function calcolaRicetta(){
   const tot = Math.max(100, num('aTot',1000));
   const Tvet = num('aTvet',-13), Tcons = num('aTcons',-18), Tloc = num('aTloc',24), RH = Math.min(100, Math.max(0, num('aRh',55)));
   const dexShare = Math.min(1, Math.max(0, num('aDex',30)/100));
-  let stabDose = Math.max(0, num('aStab', isCrema?4:5));
+  let stabDose = Math.max(0, num('aStab', isCrema?4:5));      // neutro
+  const addDose = Math.max(0, num('aAdd', 0));                // addensante / stabilizzante puro
+  const emuDose = tipo==='sorbetto' ? 0 : Math.max(0, num('aEmu', 0));   // emulsionante (solo gelati con grassi)
   const humHigh = RH >= RH_HIGH;
-  const stabUsed = stabDose * (humHigh ? (1+STAB_HUM) : 1);
-  const stabG = stabUsed * tot/1000;
+  const humF = humHigh ? (1+STAB_HUM) : 1;
+  const stabUsed = (stabDose + addDose) * humF;
+  const stabG = stabDose * humF * tot/1000;
+  const addG = addDose * humF * tot/1000;
+  const emuG = emuDose * tot/1000;
+  const baseDose = Math.max(0, num('aBaseG', 0));
+  const baseG = baseDose * tot/1000;
+  const bh2o = Math.min(1, Math.max(0, num('aBh2o',3)/100));
+  const baseC = {pac:num('aBpac',0), pod:num('aBpod',0), h2o:bh2o, ss:1-bh2o, fat:Math.min(1,Math.max(0,num('aBfat',0)/100))};
+  const fam = tipo;
 
   // temperatura efficace in vetrina: il locale caldo scalda la superficie
   const dRoom = Math.max(0, Tloc - ROOM_REF) * ROOM_COEF;
@@ -218,14 +261,19 @@ function calcolaRicetta(){
     if(isAltro) fr = {nome:fr.nome, pac:num('aCpac',12), pod:num('aCpod',8), h2o:Math.min(1,Math.max(0,num('aCacq',85)/100))};
     fruitG = tot*Math.max(0,num('aFruttaPc',30))/100;
   }
-  const co = (k)=> k==='frutta' ? {pac:fr.pac,pod:fr.pod,h2o:fr.h2o,ss:1-fr.h2o,fat:0} : (k==='acqua' ? {pac:0,pod:0,h2o:1,ss:0,fat:0} : (k==='pasta' ? pastaC : C[k]));
+  const co = (k)=> k==='frutta' ? {pac:fr.pac,pod:fr.pod,h2o:fr.h2o,ss:1-fr.h2o,fat:0} : (k==='acqua' ? {pac:0,pod:0,h2o:1,ss:0,fat:0} : (k==='pasta' ? pastaC : (k==='base' ? baseC : ((fam==='crema_sl' && C[k+'SL']) ? C[k+'SL'] : C[k]))));
   const fixed = {};                      // ingredienti a dose scelta
   fixed.glu = Math.max(0,num('aGlu',0))*tot/1000;
   fixed.inu = Math.max(0,num('aInu',0))*tot/1000;
   fixed.pasta = pIdx===0 ? 0 : Math.max(0,num('aPastaG',0))*tot/1000;
-  fixed.stab = stabG;
+  fixed.stab = stabG; fixed.add = addG; fixed.emu = emuG; fixed.base = baseG;
   let bal;                                 // ingrediente che chiude il totale
-  if(isCrema){
+  if(fam==='vegano'){
+    fixed.grasso = Math.max(0,num('aGrasso',60))*tot/1000;
+    fixed.prot = Math.max(0,num('aProt',40))*tot/1000;
+    fixed.acqua = Math.max(0,num('aAcqC',0))*tot/1000;
+    bal = 'bev';
+  } else if(isCrema){
     fixed.panna = tot*Math.max(0,num('aPanna',10))/100;
     fixed.smp = Math.max(0,num('aSmp',45))*tot/1000;
     fixed.acqua = Math.max(0,num('aAcqC',0))*tot/1000;
@@ -250,7 +298,9 @@ function calcolaRicetta(){
   const feasible = g[bal] >= 0;
 
   // metriche
-  const ing = isCrema ? ['latte','panna','smp','sacc','dex','glu','inu','acqua','pasta','stab'] : ['frutta','acqua','sacc','dex','glu','inu','pasta','stab'];
+  const ing = fam==='vegano' ? ['bev','grasso','prot','sacc','dex','glu','inu','acqua','pasta','base','stab','add','emu']
+    : (isCrema ? ['latte','panna','smp','sacc','dex','glu','inu','acqua','pasta','base','stab','add','emu']
+               : ['frutta','acqua','sacc','dex','glu','inu','pasta','base','stab','add']);
   let pac=0,pod=0,W=0,ss=0,fat=0;
   ing.forEach(k=>{const c=co(k), q=Math.max(0,g[k]||0); pac+=q*c.pac; pod+=q*c.pod; W+=q*c.h2o; ss+=q*c.ss; fat+=q*c.fat;});
   pac/=tot; pod/=tot; const w100=W/tot*100, ssP=ss/tot*100, fatP=fat/tot*100;
@@ -272,11 +322,19 @@ function calcolaRicetta(){
   if(dew !== null) adv.push([dew > 8 ? 'w':'g', fmt(t('a_dew'), {d:dew.toFixed(1)})]);
   if(Tloc >= 28 && humHigh) adv.push(['b', t('a_both')]);
   if(!ssOk) adv.push(['w', ssP < ssR[0] ? t('solids_low') : t('solids_high')]);
+  if(stabDose>0 && (addDose>0 || emuDose>0)) adv.push(['b', t('a_neutro_dup')]);
+  if(baseDose>0 && (stabDose>0 || addDose>0 || emuDose>0)) adv.push(['b', t('a_base_stab')]);
+  if(stabDose+addDose+emuDose > 10) adv.push(['w', t('a_stab_high')]);
+  if(fam==='crema_sl') adv.push(['g', t('a_sl_info')]);
+  if(fam==='vegano') adv.push(['g', t('a_veg_info')]);
 
   // tabella
   const names = {latte:t('i_latte'),panna:t('i_panna'),smp:t('i_smp'),sacc:t('i_sacc'),dex:t('i_dex'),stab:t('i_stab'),glu:t('i_glu'),inu:t('i_inu'),pasta:(pIdx===0?t('i_pasta'):pst.nome),frutta:t('i_frutta')+' ('+(fr?fr.nome:'')+')',acqua:t('i_acqua')};
-  const rows = ing.map(k=>`<tr><td>${names[k]}</td><td class="n">${Math.max(0,g[k]).toFixed(0)} g</td><td class="n">${(Math.max(0,g[k])/tot*100).toFixed(1)} %</td></tr>`).join('');
-  window.__rec = ing.map(k=>`${names[k]}: ${Math.max(0,g[k]).toFixed(0)} g`).join('\n') + `\n${t('i_tot')}: ${tot.toFixed(0)} g`;
+  names.stab = t('i_neutro'); names.add = t('i_add'); names.emu = t('i_emu'); names.bev = t('i_bev'); names.grasso = t('i_grasso'); names.prot = t('i_prot'); names.base = t('i_base_'+fam);
+  if(fam==='crema_sl'){ names.latte = t('i_latte_sl'); names.panna = t('i_panna_sl'); names.smp = t('i_smp_sl'); }
+  const ingShow = ing.filter(k=>!((k==='base'||k==='add'||k==='emu') && !(g[k]>0)));
+  const rows = ingShow.map(k=>`<tr><td>${names[k]}</td><td class="n">${Math.max(0,g[k]).toFixed(0)} g</td><td class="n">${(Math.max(0,g[k])/tot*100).toFixed(1)} %</td></tr>`).join('');
+  window.__rec = ingShow.map(k=>`${names[k]}: ${Math.max(0,g[k]).toFixed(0)} g`).join('\n') + `\n${t('i_tot')}: ${tot.toFixed(0)} g`;
 
   const stato = !feasible ? 'low' : ((podOk && ssOk) ? 'ok' : 'high');
   const sub = (tx)=>`<div class="rt-sub">${tx}</div>`;
@@ -374,7 +432,8 @@ function mostraPaywall(){
 
 document.getElementById('aFrutta').addEventListener('change', campi);
 document.getElementById('aPasta').addEventListener('change', ()=>{ const i = parseInt(document.getElementById('aPasta').value,10)||0; document.getElementById('aPastaG').value = PASTE_DB[i].dose; campi(); });
-document.getElementById('aTipo').addEventListener('change', ()=>{ const c = document.getElementById('aTipo').value==='crema'; document.getElementById('aStab').value = c ? 4 : 5; document.getElementById('aDex').value = c ? 30 : 10; document.getElementById('aGlu').value = c ? 30 : 20; document.getElementById('aFruttaPc').value = 50; campi(); });
+document.getElementById('aTipo').addEventListener('change', ()=>{ const tp = document.getElementById('aTipo').value; const c = tp !== 'sorbetto'; document.getElementById('aStab').value = c ? 4 : 5; document.getElementById('aDex').value = tp==='crema_sl' ? 20 : (c ? 30 : 10); document.getElementById('aSmp').value = tp==='crema_sl' ? 55 : 45; document.getElementById('aGlu').value = c ? 30 : 20; document.getElementById('aFruttaPc').value = 50; document.getElementById('aBaseG').value = 0; baseDefaults(tp); campi(); });
+document.getElementById('aBaseG').addEventListener('input', campi);
 document.getElementById('aCalc').addEventListener('click', calcola);
 document.getElementById('aMeteo').addEventListener('click', ()=>{
   const st = document.getElementById('aMeteoSt');
@@ -392,7 +451,7 @@ document.getElementById('aMeteo').addEventListener('click', ()=>{
     }catch(e){ st.textContent = t('meteo_err'); }
   }, ()=>{ st.textContent = t('meteo_deny'); });
 });
-campi(); aggiornaNota();
+baseDefaults(document.getElementById('aTipo').value); campi(); aggiornaNota();
 
 // Preselezione da link (es. ?f=Succo%20di%20mela%20100%25&dex=100)
 (function(){try{const q=new URLSearchParams(location.search);const f=q.get('f');if(!f)return;
