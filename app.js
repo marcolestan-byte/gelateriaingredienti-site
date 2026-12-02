@@ -2282,6 +2282,40 @@ function archiveColumnsForFilter(){
   if(catFilter && SCHEMA[catFilter]) return SCHEMA[catFilter];
   return [t('colDettagli')]; // colonna generica quando si vedono più categorie insieme
 }
+// ---- Ricerca tollerante agli errori (archivio) ----
+function fzNorm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' '); }
+function fzDist(a, b, max){
+  if(Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = [], cur = [];
+  for(let j = 0; j <= b.length; j++) prev[j] = j;
+  for(let i = 1; i <= a.length; i++){
+    cur[0] = i; let rowMin = i;
+    for(let j = 1; j <= b.length; j++){
+      const c = a[i-1] === b[j-1] ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + c);
+      if(cur[j] < rowMin) rowMin = cur[j];
+    }
+    if(rowMin > max) return max + 1;
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[b.length];
+}
+function fzWords(e){
+  if(!e._fzw){
+    const txt = fzNorm(e.azienda+' '+e.prodotto+' '+e.categoria);
+    e._fzw = txt.split(' ').filter(w => w.length > 1);
+  }
+  return e._fzw;
+}
+function fuzzyMatchEntry(e, search){
+  const toks = fzNorm(search).split(' ').filter(Boolean);
+  if(!toks.length) return false;
+  const words = fzWords(e);
+  return toks.every(t => {
+    const max = t.length >= 8 ? 2 : (t.length >= 4 ? 1 : 0);
+    return words.some(w => w.indexOf(t) >= 0 || (max > 0 && fzDist(t, w.length > t.length + max ? w.slice(0, t.length + max) : w, max) <= max));
+  });
+}
 function renderArchiveTable(){
   const search = document.getElementById('searchArchive').value.trim().toLowerCase();
   const catFilter = document.getElementById('filterArchiveCategoria').value;
@@ -2290,8 +2324,15 @@ function renderArchiveTable(){
   let rows = archivio.slice();
   if(catFilter) rows = rows.filter(e=>e.categoria===catFilter);
   if(extraFilters.length) rows = rows.filter(e => extraFilters.every(k => e.attributi && e.attributi[k]));
+  let fuzzyUsed = false;
   if(search){
-    rows = rows.filter(e => (e.azienda+' '+e.categoria+' '+e.prodotto+' '+Object.values(e.fields).join(' ')+' '+e.note).toLowerCase().includes(search));
+    const base = rows;
+    rows = base.filter(e => (e.azienda+' '+e.categoria+' '+e.prodotto+' '+Object.values(e.fields).join(' ')+' '+e.note).toLowerCase().includes(search));
+    if(!rows.length){
+      // nessun risultato esatto: ricerca tollerante agli errori di battitura (es. "aromaitalia" -> Aromitalia)
+      rows = base.filter(e => fuzzyMatchEntry(e, search));
+      fuzzyUsed = rows.length > 0;
+    }
   }
   rows.sort((x,y)=> x.azienda.localeCompare(y.azienda,'it') || x.prodotto.localeCompare(y.prodotto,'it'));
 
@@ -2317,7 +2358,7 @@ function renderArchiveTable(){
       <td>${campioneCell}</td>
     </tr>`;
   }).join('');
-  document.getElementById('archiveCount').innerHTML = (search ? '<span class="pulse-live-dot" aria-hidden="true"></span>' : '') + rows.length + ' ' + t('archiveVoci') + ' (' + t('archiveDi') + ' ' + archivio.length + ' ' + t('archiveTotali') + ')' + (rows.length>5000 ? ' ' + t('archiveMostrate400') : '');
+  document.getElementById('archiveCount').innerHTML = (fuzzyUsed ? '≈ ' : '') + (search ? '<span class="pulse-live-dot" aria-hidden="true"></span>' : '') + rows.length + ' ' + t('archiveVoci') + ' (' + t('archiveDi') + ' ' + archivio.length + ' ' + t('archiveTotali') + ')' + (rows.length>5000 ? ' ' + t('archiveMostrate400') : '');
 
   const badge = document.getElementById('extraFiltersActiveBadge');
   if(badge) badge.textContent = extraFilters.length ? extraFilters.length : '';
