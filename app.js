@@ -3370,7 +3370,11 @@ function updateCatNote(c){
         const sp = document.createElement('span'); sp.className='xf-count'; sp.textContent=' ('+n+')'; lab.appendChild(sp);
       }
     });
-    const det = document.getElementById('extraFiltersDetails'); if(det) det.open = true;
+    const det = document.getElementById('extraFiltersDetails');
+    if(det){
+      document.addEventListener('click', ev=>{ if(det.open && !det.contains(ev.target)) det.open = false; });
+      document.addEventListener('keydown', ev=>{ if(ev.key==='Escape' && det.open) det.open = false; });
+    }
   }catch(e){}
   updateCatNote(document.getElementById('filterArchiveCategoria').value);
 })();
